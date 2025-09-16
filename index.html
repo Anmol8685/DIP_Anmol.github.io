@@ -1,0 +1,1803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Enhancement for Autonomous Vehicle Perception</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e293b;
+            --secondary: #475569;
+            --accent: #3b82f6;
+            --surface: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--surface);
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 2rem 1.5rem;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+            min-height: 60vh;
+        }
+        
+        .hero-text {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-visual {
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+        }
+        
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, rgba(59, 130, 246, 0.1) 0%, transparent 100%);
+            z-index: 1;
+        }
+        
+        .citation-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s;
+        }
+        
+        .citation-link:hover {
+            border-bottom-color: var(--accent);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 0.5rem;
+        }
+        
+        .algorithm-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+        
+        .algorithm-card:hover {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .performance-table {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+        
+        .toc-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            padding-left: 1rem;
+            transition: all 0.2s;
+        }
+        
+        .toc-link:hover, .toc-link.active {
+            color: var(--accent);
+            border-left-color: var(--accent);
+            background: #f1f5f9;
+        }
+        
+        .toc-link.sub {
+            padding-left: 2rem;
+            font-size: 0.875rem;
+        }
+        
+        @media (max-width: 1024px) {
+            .toc-fixed { display: none; }
+            .main-content { margin-left: 0; }
+            .hero-grid { grid-template-columns: 1fr; }
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .bento-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .matrix-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.25rem;
+            margin: 1rem 0;
+            font-family: monospace;
+        }
+        
+        .matrix-cell {
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            text-align: center;
+            border-radius: 0.25rem;
+        }
+        
+        .matrix-cell.original {
+            background: #fef2f2;
+        }
+        
+        .matrix-cell.enhanced {
+            background: #f0fdf4;
+        }
+        
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-grid {
+                padding: 1rem;
+            }
+            section {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+            .performance-table {
+                display: block;
+                overflow-x: auto;
+            }
+            .bento-item {
+                word-wrap: break-word;
+            }
+        }
+    </style>
+  </head>
+
+  <body>
+    <!-- Fixed Table of Contents -->
+    <nav class="toc-fixed">
+      <h3 class="text-lg font-semibold mb-4 serif">Table of Contents</h3>
+      <a href="#executive-summary" class="toc-link">Executive Summary</a>
+      <a href="#proposed-pipeline" class="toc-link">1. Proposed Pipeline</a>
+      <a href="#overview-strategy" class="toc-link sub">1.1 Overview & Strategy</a>
+      <a href="#condition-aware" class="toc-link sub">1.2 Condition-Aware Enhancement</a>
+      <a href="#frequency-fusion" class="toc-link sub">1.3 Frequency Domain Fusion</a>
+      <a href="#post-processing" class="toc-link sub">1.4 Post-Processing</a>
+      <a href="#algorithm-evaluation" class="toc-link">2. Algorithm Evaluation</a>
+      <a href="#dark-conditions" class="toc-link sub">2.1 Dark Conditions</a>
+      <a href="#foggy-conditions" class="toc-link sub">2.2 Foggy Conditions</a>
+      <a href="#overexposed-conditions" class="toc-link sub">2.3 Overexposed Conditions</a>
+      <a href="#rainy-conditions" class="toc-link sub">2.4 Dark & Rainy Conditions</a>
+      <a href="#histogram-illustration" class="toc-link">3. Histogram Equalization</a>
+      <a href="#sample-matrix" class="toc-link sub">3.1 Sample Matrix</a>
+      <a href="#he-application" class="toc-link sub">3.2 HE Application</a>
+      <a href="#resulting-matrix" class="toc-link sub">3.3 Resulting Matrix</a>
+      <a href="#python-implementations" class="toc-link">4. Python Code</a>
+      <a href="#he-code" class="toc-link sub">4.1 Histogram Equalization</a>
+      <a href="#retinex-code" class="toc-link sub">4.2 Retinex Algorithm</a>
+      <a href="#combined-pipeline" class="toc-link sub">4.3 Combined Pipeline</a>
+      <a href="#denoising-code" class="toc-link sub">4.4 Denoising Filters</a>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <header class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white py-16 px-8">
+        <div class="max-w-7xl mx-auto">
+          <div class="hero-grid">
+            <div class="hero-text">
+              <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold serif mb-6 leading-tight">
+                <em class="text-blue-300">Image Enhancement</em>
+                <br>
+                for Autonomous Vehicle Perception
+              </h1>
+              <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+                A hybrid, condition-aware pipeline for robust perception in adverse weather conditions
+              </p>
+              <div class="flex items-center space-x-4 text-sm text-slate-400">
+                <span><i class="fas fa-car mr-2"></i>Autonomous Vehicles</span>
+                <span><i class="fas fa-eye mr-2"></i>Computer Vision</span>
+                <span><i class="fas fa-cloud-rain mr-2"></i>Adverse Weather</span>
+              </div>
+            </div>
+            <div class="hero-visual">
+              <img src="https://kimi-img.moonshot.cn/pub/icon/spinner.svg" alt="Autonomous vehicle perception in foggy conditions" class="w-full h-80 object-cover rounded-lg opacity-90" size="medium" aspect="wide" color="blue" style="photo" query="autonomous vehicle camera view in fog" referrerpolicy="no-referrer" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent rounded-lg"></div>
+              <div class="absolute bottom-4 left-4 text-white">
+                <div class="bento-grid">
+                  <div class="bento-item">
+                    <div class="text-2xl font-bold">15%</div>
+                    <div class="text-sm opacity-80">Detection Improvement</div>
+                  </div>
+                  <div class="bento-item">
+                    <div class="text-2xl font-bold">4</div>
+                    <div class="text-sm opacity-80">Weather Conditions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Executive Summary -->
+      <section id="executive-summary" class="py-16 px-8 bg-white">
+        <div class="max-w-4xl mx-auto">
+          <div class="highlight-box">
+            <h2 class="text-2xl font-bold serif mb-4 text-slate-900">Executive Summary</h2>
+            <p class="text-lg leading-relaxed mb-4">
+              To address the performance degradation of autonomous vehicle image classification networks in adverse weather,
+              a <strong>hybrid, condition-aware image enhancement pipeline</strong> is proposed. This pipeline intelligently
+              selects and applies enhancement algorithms based on specific environmental challenges.
+            </p>
+            <div class="grid md:grid-cols-2 gap-6 mt-6">
+              <div class="bg-white p-4 rounded-lg border border-blue-200">
+                <h3 class="font-semibold text-blue-900 mb-2">
+                  <i class="fas fa-moon mr-2"></i>Dark & Rainy Conditions
+                </h3>
+                <p class="text-sm text-slate-700">
+                  <strong>Histogram Equalization (HE)</strong> effectively improves global contrast and visibility,
+                  addressing the primary challenge of low illumination.
+                </p>
+              </div>
+              <div class="bg-white p-4 rounded-lg border border-blue-200">
+                <h3 class="font-semibold text-blue-900 mb-2">
+                  <i class="fas fa-smog mr-2"></i>Foggy & Hazy Scenes
+                </h3>
+                <p class="text-sm text-slate-700">
+                  <strong>Retinex-based algorithms</strong> excel at dehazing and preserving edge details,
+                  correcting non-uniform illumination.
+                </p>
+              </div>
+            </div>
+            <p class="mt-6 text-slate-700">
+              A <strong>frequency domain fusion technique</strong> combines the strengths of both methods,
+              merging improved illumination from HE with preserved details from Retinex, ensuring optimized
+              images for downstream neural networks across all weather conditions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proposed Pipeline -->
+      <section id="proposed-pipeline" class="py-16 px-8 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-4xl font-bold serif mb-12 text-center">1. Proposed Image Enhancement Pipeline</h2>
+
+          <div id="overview-strategy" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">1.1 Overview of the Enhancement Strategy</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.1.1 Rationale for a Hybrid Approach</h4>
+              <p class="mb-4">
+                The development of a robust image enhancement pipeline for autonomous vehicles operating in adverse weather conditions necessitates a hybrid approach that leverages the distinct strengths of multiple algorithms while mitigating their individual weaknesses. A single, monolithic enhancement technique is often insufficient to address the complex and varied degradations introduced by factors such as darkness, fog, rain, and overexposure.
+              </p>
+
+              <div class="bg-blue-50 p-6 rounded-lg my-6">
+                <h5 class="font-semibold mb-3 text-blue-900">Key Findings Supporting Hybrid Approach</h5>
+                <ul class="space-y-2 text-slate-700">
+                  <li><strong>Histogram Equalization (HE):</strong> Highly effective at improving global contrast of dark images but can lead to loss of fine details and noise amplification <a href="https://www.mdpi.com/2079-9292/12/4/990" class="citation-link">[11]</a>
+                  </li>
+                  <li><strong>Retinex-based algorithms:</strong> Excel at preserving edge information and correcting non-uniform illumination but may not provide optimal brightness enhancement <a href="https://www.mdpi.com/2079-9292/12/4/990" class="citation-link">[11]</a>
+                  </li>
+                  <li><strong>Synergistic effect:</strong> Combining methods achieves superior results through frequency domain fusion of illumination and detail components</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.1.2 Integration of Spatial and Frequency Domain Methods</h4>
+              <p class="mb-4">
+                The integration of both spatial and frequency domain methods offers a comprehensive framework to tackle the multifaceted challenges posed by adverse weather conditions. <strong>Spatial domain techniques</strong> operate directly on pixel values for tasks such as noise reduction, contrast adjustment, and edge sharpening.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-white p-6 rounded-lg border">
+                  <h5 class="font-semibold mb-3 text-green-900">
+                    <i class="fas fa-layer-group mr-2"></i>Spatial Domain Methods
+                  </h5>
+                  <ul class="text-sm space-y-1 text-slate-700">
+                    <li>• Direct pixel manipulation</li>
+                    <li>• Noise reduction filters</li>
+                    <li>• Adaptive histogram equalization</li>
+                    <li>• Computationally efficient</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg border">
+                  <h5 class="font-semibold mb-3 text-purple-900">
+                    <i class="fas fa-wave-square mr-2"></i>Frequency Domain Methods
+                  </h5>
+                  <ul class="text-sm space-y-1 text-slate-700">
+                    <li>• DCT/FFT transforms</li>
+                    <li>• Frequency component separation</li>
+                    <li>• Independent frequency manipulation</li>
+                    <li>• Sophisticated enhancement strategy</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p class="text-slate-700">
+                A 2024 study proposed fusing low-frequency information from HE-enhanced images with high-frequency information from Multi-Scale Retinex (MSR)-enhanced images, effectively filtering high-frequency noise while retaining enhanced illumination <a href="https://www.mdpi.com/2079-9292/12/4/990" class="citation-link">[11]</a>.
+              </p>
+            </div>
+          </div>
+
+          <div id="condition-aware" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">1.2 Stage 1: Condition-Aware Enhancement</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.2.1 Detection of Adverse Conditions</h4>
+              <p class="mb-4">
+                The first and most critical stage involves detecting and classifying specific adverse conditions affecting the input image. This condition-aware approach ensures application of the most appropriate enhancement technique. A 2025 study demonstrated <strong>up to 15% improvement in object detection accuracy</strong> by tailoring enhancement to specific weather conditions <a href="https://akjournals.com/view/journals/606/aop/article-10.1556-606.2025.01240/article-10.1556-606.2025.01240.xml" class="citation-link">[3]</a>.
+              </p>
+
+              <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg">
+                <h5 class="font-semibold mb-3 text-indigo-900">Detection Methods</h5>
+                <div class="grid md:grid-cols-2 gap-4">
+                  <div>
+                    <h6 class="font-medium text-indigo-800 mb-2">Weather API Integration</h6>
+                    <p class="text-sm text-slate-700">GPS location and timestamp queries for real-time weather data to guide enhancement selection</p>
+                  </div>
+                  <div>
+                    <h6 class="font-medium text-indigo-800 mb-2">Image Analysis</h6>
+                    <ul class="text-sm text-slate-700 space-y-1">
+                      <li><strong>Fog detection:</strong> Low contrast, whitish cast, loss of distant detail</li>
+                      <li><strong>Rain detection:</strong> Characteristic streaks, high-frequency components</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.2.2 Application of Histogram Equalization for Dark and Rainy Scenes</h4>
+              <p class="mb-4">
+                For dark or rainy conditions, <strong>Histogram Equalization (HE)</strong> serves as the primary enhancement technique. HE improves image contrast by redistributing pixel intensity values across the entire available spectrum.
+              </p>
+
+              <div class="highlight-box my-6">
+                <h5 class="font-semibold mb-3 text-blue-900">HE Process Overview</h5>
+                <ol class="list-decimal list-inside space-y-2 text-slate-700">
+                  <li>Calculate image histogram (frequency distribution of intensity values)</li>
+                  <li>Compute cumulative distribution function (CDF)</li>
+                  <li>Map original pixel values to new values spanning full intensity range (0-255)</li>
+                </ol>
+                <p class="mt-3 text-sm text-slate-600">
+                  <strong>Advanced variants:</strong> Adaptive Histogram Equalization (AHE) and Contrast Limited AHE (CLAHE) preserve local detail and prevent noise amplification <a href="https://www.mdpi.com/2079-9292/12/4/990" class="citation-link">[11]</a>.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.2.3 Application of Retinex for Foggy and Hazy Scenes</h4>
+              <p class="mb-4">
+                For fog or haze, <strong>Retinex-based enhancement algorithms</strong> are employed. Retinex theory models an image as the product of illumination and reflectance components, making it ideal for dehazing applications.
+              </p>
+
+              <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-lg">
+                <h5 class="font-semibold mb-3 text-purple-900">Multi-Scale Retinex (MSR) Process</h5>
+                <div class="space-y-3">
+                  <div class="flex items-start space-x-3">
+                    <div class="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">1</div>
+                    <div>
+                      <h6 class="font-medium text-purple-800">Logarithmic Transformation</h6>
+                      <p class="text-sm text-slate-700">Convert image to log domain where multiplicative relationship becomes additive</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">2</div>
+                    <div>
+                      <h6 class="font-medium text-purple-800">Illumination Estimation</h6>
+                      <p class="text-sm text-slate-700">Apply multiple Gaussian filters with different scales to estimate illumination</p>
+                    </div>
+                  </div>
+                  <div class="flex items-start space-x-3">
+                    <div class="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-xs font-bold">3</div>
+                    <div>
+                      <h6 class="font-medium text-purple-800">Reflectance Recovery</h6>
+                      <p class="text-sm text-slate-700">Subtract estimated illumination from original log image to recover reflectance</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-4 text-slate-700">
+                A 2024 study found that enhancing image quality using multi-scale Retinex significantly improved YOLOx object detection model performance in foggy and rainy scenes <a href="https://pubmed.ncbi.nlm.nih.gov/38257615/" class="citation-link">[6]</a>.
+              </p>
+            </div>
+          </div>
+
+          <div id="frequency-fusion" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">1.3 Stage 2: Unified Enhancement via Frequency Domain Fusion</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.3.1 Rationale for Combining HE and Retinex</h4>
+              <p class="mb-4">
+                The combination of Histogram Equalization (HE) and Retinex leverages their complementary strengths. HE excels at enhancing global brightness and contrast but can lose fine details, while Retinex preserves edge information but may not provide optimal brightness enhancement.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200">
+                  <h5 class="font-semibold mb-3 text-yellow-900">
+                    <i class="fas fa-sun mr-2"></i>HE Strengths
+                  </h5>
+                  <ul class="text-sm space-y-1 text-slate-700">
+                    <li>• Global brightness enhancement</li>
+                    <li>• Contrast improvement</li>
+                    <li>• Low-light optimization</li>
+                    <li>• Computational efficiency</li>
+                  </ul>
+                  <p class="text-xs text-yellow-800 mt-2 font-medium">⚠️ Weakness: Loses edge details</p>
+                </div>
+                <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                  <h5 class="font-semibold mb-3 text-green-900">
+                    <i class="fas fa-eye mr-2"></i>Retinex Strengths
+                  </h5>
+                  <ul class="text-sm space-y-1 text-slate-700">
+                    <li>• Edge detail preservation</li>
+                    <li>• Non-uniform illumination correction</li>
+                    <li>• Haze and fog reduction</li>
+                    <li>• Color fidelity maintenance</li>
+                  </ul>
+                  <p class="text-xs text-green-800 mt-2 font-medium">⚠️ Weakness: Limited brightness enhancement</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.3.2 Frequency Domain Fusion using Discrete Cosine Transform (DCT)</h4>
+              <p class="mb-4">
+                Frequency domain fusion using DCT provides a powerful method to combine HE and Retinex outputs. DCT transforms images from spatial to frequency domain, enabling selective combination of frequency components.
+              </p>
+
+              <div class="bg-gradient-to-r from-indigo-50 to-purple-50 p-6 rounded-lg">
+                <h5 class="font-semibold mb-4 text-indigo-900">Fusion Strategy</h5>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <h6 class="font-medium text-indigo-800 mb-2">Low-Frequency Components</h6>
+                    <p class="text-sm text-slate-700 mb-2">From HE-enhanced image</p>
+                    <ul class="text-xs space-y-1 text-slate-600">
+                      <li>• Overall illumination information</li>
+                      <li>• Slow-varying brightness patterns</li>
+                      <li>• Global contrast improvements</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <h6 class="font-medium text-purple-800 mb-2">High-Frequency Components</h6>
+                    <p class="text-sm text-slate-700 mb-2">From Retinex-enhanced image</p>
+                    <ul class="text-xs space-y-1 text-slate-600">
+                      <li>• Edge and texture details</li>
+                      <li>• Rapidly changing information</li>
+                      <li>• Preserved object boundaries</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <p class="mt-4 text-slate-700">
+                A 2024 study demonstrated this approach with their HE-MSR-COM method, combining low-frequency information from HE-enhanced images with high-frequency information from MSR-enhanced images <a href="https://www.mdpi.com/2079-9292/12/4/990" class="citation-link">[11]</a>.
+              </p>
+            </div>
+          </div>
+
+          <div id="post-processing" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">1.4 Stage 3: Post-Processing and Artifact Reduction</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.4.1 Denoising Filters for Rain and Noise Artifacts</h4>
+              <p class="mb-4">
+                Post-processing with denoising filters addresses artifacts introduced by adverse weather and enhancement algorithms. Common artifacts include noise amplification from HE and rain streaks.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6 my-6">
+                <div class="bg-white p-6 rounded-lg border border-blue-200">
+                  <h5 class="font-semibold mb-3 text-blue-900">
+                    <i class="fas fa-filter mr-2"></i>Median Filter
+                  </h5>
+                  <p class="text-sm text-slate-700 mb-3">Non-linear filter effective for salt-and-pepper noise and rain streaks</p>
+                  <div class="text-xs text-blue-800">
+                    <strong>Process:</strong> Replaces each pixel with median value of neighbors
+                  </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg border border-green-200">
+                  <h5 class="font-semibold mb-3 text-green-900">
+                    <i class="fas fa-balance-scale mr-2"></i>Bilateral Filter
+                  </h5>
+                  <p class="text-sm text-slate-700 mb-3">Edge-preserving smoothing considering spatial and intensity differences</p>
+                  <div class="text-xs text-green-800">
+                    <strong>Benefit:</strong> Removes noise while preserving object edges
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-slate-700">
+                A 2025 study proposed bilateral filtering for rain removal, noting it can effectively remove rain streaks while preserving important edges and details <a href="https://akjournals.com/view/journals/606/aop/article-10.1556-606.2025.01240/article-10.1556-606.2025.01240.xml" class="citation-link">[3]</a>.
+              </p>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">1.4.2 Tone Mapping for Overexposed Regions</h4>
+              <p class="mb-4">
+                Tone mapping addresses overexposure issues where camera sensors capture excessive light, causing detail loss in bright regions. This technique compresses dynamic range to recover details in overexposed areas.
+              </p>
+
+              <div class="highlight-box">
+                <h5 class="font-semibold mb-3 text-blue-900">Tone Mapping Benefits</h5>
+                <ul class="space-y-2 text-slate-700">
+                  <li><strong>Dynamic range compression:</strong> Reduces wide intensity ranges for standard displays</li>
+                  <li><strong>Detail recovery:</strong> Brings overexposed regions back into recoverable range</li>
+                  <li><strong>Local contrast preservation:</strong> Local operators adapt to image characteristics</li>
+                  <li><strong>Critical for safety:</strong> Enables clear visibility in all lighting conditions</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Algorithm Evaluation -->
+      <section id="algorithm-evaluation" class="py-16 px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-4xl font-bold serif mb-12 text-center">2. Evaluation of Enhancement Algorithms</h2>
+
+          <div class="highlight-box mb-12">
+            <h3 class="text-xl font-semibold mb-4">Comprehensive Performance Analysis</h3>
+            <p class="mb-4">
+              A comprehensive case study evaluated Histogram Equalization (HE) and Retinex (RX) across four adverse scenarios:
+              dark, overexposed, foggy, and dark & rainy conditions. The study tested several neural network architectures
+              including ResNet, GoogleLeNet, YOLO, and Vision Transformer (ViT) <a href="#" class="citation-link">[17]</a>.
+            </p>
+          </div>
+
+          <div class="performance-table">
+            <div class="bg-slate-900 text-white p-6">
+              <h3 class="text-xl font-semibold">Enhancement Algorithm Performance Summary</h3>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full">
+                <thead class="bg-slate-100">
+                  <tr>
+                    <th class="px-6 py-4 text-left font-semibold text-slate-900">Weather Condition</th>
+                    <th class="px-6 py-4 text-left font-semibold text-slate-900">Recommended Algorithm</th>
+                    <th class="px-6 py-4 text-left font-semibold text-slate-900">Rationale</th>
+                    <th class="px-6 py-4 text-left font-semibold text-slate-900">Potential Negative Impact</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-medium text-slate-900">
+                      <i class="fas fa-moon text-yellow-600 mr-2"></i>Dark
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Histogram Equalization (HE)</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-700">Effectively brightens image and improves global contrast, making hidden features visible</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">Retinex can amplify noise and introduce artifacts, degrading performance</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-medium text-slate-900">
+                      <i class="fas fa-smog text-gray-500 mr-2"></i>Foggy/Hazy
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Retinex (RX)</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-700">Corrects non-uniform illumination by removing haze layer, restoring contrast and color fidelity</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">HE amplifies fog brightness, leading to washed-out, less informative image</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-medium text-slate-900">
+                      <i class="fas fa-sun text-orange-500 mr-2"></i>Overexposed
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium">None / Tone Mapping</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-700">Standard algorithms cannot recover clipped details and may introduce artifacts</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">HE and Retinex can distort image further, reducing classification accuracy</td>
+                  </tr>
+                  <tr class="hover:bg-slate-50">
+                    <td class="px-6 py-4 font-medium text-slate-900">
+                      <i class="fas fa-cloud-rain text-blue-600 mr-2"></i>Dark & Rainy
+                    </td>
+                    <td class="px-6 py-4">
+                      <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Histogram Equalization (HE)</span>
+                    </td>
+                    <td class="px-6 py-4 text-sm text-slate-700">Addresses primary issue of low visibility from darkness; rain artifacts are secondary concern</td>
+                    <td class="px-6 py-4 text-sm text-slate-700">Retinex is highly sensitive to noise from rain and low light, leading to significant degradation</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Detailed Condition Analysis -->
+          <div id="dark-conditions" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">2.1 Performance in Dark Conditions</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-green-900">
+                  <i class="fas fa-check-circle mr-2"></i>Strengths of Histogram Equalization
+                </h4>
+                <div class="space-y-4">
+                  <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                    <h5 class="font-semibold mb-2 text-green-800">Mechanism of Action</h5>
+                    <p class="text-sm text-slate-700">Remaps intensity values to produce uniform distribution, spreading frequent intensity values across entire available range. In dark images, clusters dark pixels to wider range of values, brightening image and increasing overall contrast.</p>
+                  </div>
+                  <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                    <h5 class="font-semibold mb-2 text-green-800">Performance Impact</h5>
+                    <p class="text-sm text-slate-700">Significant improvement in ResNet and YOLO model performance, with marked increase in accuracy and mAP. Makes previously hidden features like road markings, pedestrians, and vehicles more visible.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-red-900">
+                  <i class="fas fa-exclamation-triangle mr-2"></i>Weaknesses of Retinex in Low Light
+                </h4>
+                <div class="space-y-4">
+                  <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h5 class="font-semibold mb-2 text-red-800">Illumination Estimation Challenges</h5>
+                    <p class="text-sm text-slate-700">In very dark scenes, distinction between illumination and reflectance components becomes ambiguous. Algorithm struggles to accurately estimate illumination map, often resulting in noise amplification and unnatural color casts.</p>
+                  </div>
+                  <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h5 class="font-semibold mb-2 text-red-800">Performance Degradation</h5>
+                    <p class="text-sm text-slate-700">Case study showed ResNet101 accuracy actually dropped when RX was applied to dark images, indicating introduced distortions were detrimental to model performance. Assumptions about image formation break down in extreme low light.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="foggy-conditions" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">2.2 Performance in Foggy Conditions</h3>
+
+            <div class="highlight-box mb-6">
+              <h4 class="text-lg font-semibold mb-3">Foggy Conditions: Retinex Superiority</h4>
+              <p class="mb-4">
+                Foggy conditions present unique challenges as atmospheric particles scatter light, reducing contrast and obscuring distant objects. <strong>Retinex significantly outperformed Histogram Equalization</strong> in these scenarios.
+              </p>
+              <div class="grid md:grid-cols-2 gap-4">
+                <div class="bg-purple-50 p-4 rounded-lg">
+                  <h5 class="font-semibold text-purple-900 mb-2">Retinex Performance</h5>
+                  <ul class="text-sm space-y-1 text-slate-700">
+                    <li>• Substantial improvement in classification accuracy</li>
+                    <li>• Significant boost in YOLO mAP scores</li>
+                    <li>• Effective haze reduction and contrast restoration</li>
+                    <li>• Color fidelity preservation</li>
+                  </ul>
+                </div>
+                <div class="bg-red-50 p-4 rounded-lg">
+                  <h5 class="font-semibold text-red-900 mb-2">HE Limitations</h5>
+                  <ul class="text-sm space-y-1 text-slate-700">
+                    <li>• Amplifies fog brightness, creating washed-out appearance</li>
+                    <li>• Further obscures faintly visible details</li>
+                    <li>• Consistent performance decrease in models</li>
+                    <li>• Not suitable for de-hazing applications</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-purple-900">
+                  <i class="fas fa-eye mr-2"></i>Retinex Strengths for Haze Correction
+                </h4>
+                <div class="bg-purple-50 p-6 rounded-lg border border-purple-200">
+                  <h5 class="font-semibold mb-3 text-purple-800">De-hazing Mechanism</h5>
+                  <p class="text-sm text-slate-700 mb-4">Models image as product of illumination and reflectance components. In foggy conditions, illumination component is distorted by light scattering. RX estimates and subtracts this illumination to recover intrinsic reflectance, effectively de-hazing the image.</p>
+                  <div class="text-xs text-purple-800 bg-purple-100 p-3 rounded">
+                    <strong>Key Advantage:</strong> Spatially-aware processing adapts to local variations in haze density, making it robust across various foggy conditions.
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-red-900">
+                  <i class="fas fa-times-circle mr-2"></i>HE Weaknesses in Fog
+                </h4>
+                <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                  <h5 class="font-semibold mb-3 text-red-800">Global Histogram Limitations</h5>
+                  <p class="text-sm text-slate-700 mb-4">Foggy images have histograms skewed towards brighter values, reflecting overall whiteness and lack of contrast. HE attempts to spread these already bright values across entire intensity range, often amplifying brightness and leading to washed-out appearance.</p>
+                  <div class="text-xs text-red-800 bg-red-100 p-3 rounded">
+                    <strong>Result:</strong> Subtle details that were faintly visible become further obscured, and overall image quality degrades rather than improves.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="overexposed-conditions" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">2.3 Performance in Overexposed Conditions</h3>
+
+            <div class="bg-yellow-50 p-6 rounded-lg border border-yellow-200 mb-6">
+              <div class="flex items-start space-x-3">
+                <i class="fas fa-exclamation-triangle text-yellow-600 text-xl mt-1"></i>
+                <div>
+                  <h4 class="text-lg font-semibold text-yellow-900 mb-2">Critical Limitation</h4>
+                  <p class="text-slate-700">
+                    Both Histogram Equalization and Retinex demonstrate fundamental inability to recover information lost due to sensor saturation. Overexposure causes irreversible clipping of pixel values at maximum intensity.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">Ineffectiveness of Both Algorithms</h4>
+                <div class="space-y-4">
+                  <div class="bg-white p-4 rounded-lg border border-slate-200">
+                    <h5 class="font-semibold mb-2 text-slate-800">Irreversible Information Loss</h5>
+                    <p class="text-sm text-slate-700">When light intensity exceeds camera sensor's dynamic range, pixel values in affected areas are "clipped" at maximum possible value. Original nuanced details in bright regions are permanently lost and cannot be reconstructed by any post-processing algorithm.</p>
+                  </div>
+                  <div class="bg-white p-4 rounded-lg border border-slate-200">
+                    <h5 class="font-semibold mb-2 text-slate-800">Algorithm Constraints</h5>
+                    <ul class="text-sm text-slate-700 space-y-1">
+                      <li><strong>HE:</strong> Can only operate on existing data, cannot create new information in saturated areas</li>
+                      <li><strong>Retinex:</strong> Illumination estimation incorrect in overexposed regions</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-red-900">Potential Negative Impact</h4>
+                <div class="space-y-4">
+                  <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h5 class="font-semibold mb-2 text-red-800">Feature Distribution Alteration</h5>
+                    <p class="text-sm text-slate-700">Enhancement algorithms can alter pixel intensity distribution in non-saturated regions, potentially changing features that network has learned to recognize, creating mismatch with training data distribution.</p>
+                  </div>
+                  <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h5 class="font-semibold mb-2 text-red-800">Performance Evidence</h5>
+                    <p class="text-sm text-slate-700">Case study showed slight performance decrease for ResNet and GoogleLeNet when enhancement was applied to overexposed images, suggesting "enhancement" acted as adversarial noise disrupting classification features.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="rainy-conditions" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">2.4 Performance in Dark and Rainy Conditions</h3>
+
+            <div class="highlight-box mb-6">
+              <h4 class="text-lg font-semibold mb-3">Combined Challenges: Low Light + Rain Noise</h4>
+              <p class="mb-4">
+                The combination of darkness and rain creates particularly challenging environment. Low light reduces overall visibility, while rain introduces visual noise in form of streaks and drops that can obscure objects and create false edges.
+              </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-green-900">
+                  <i class="fas fa-thumbs-up mr-2"></i>HE Effectiveness
+                </h4>
+                <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                  <h5 class="font-semibold mb-3 text-green-800">Primary Challenge Addressed</h5>
+                  <p class="text-sm text-slate-700 mb-4">Lack of illumination is primary challenge in dark and rainy conditions, which HE is specifically designed to address. By redistributing pixel intensities to cover full dynamic range, HE brightens image and increases global contrast.</p>
+
+                  <h5 class="font-semibold mb-3 text-green-800">Performance Results</h5>
+                  <p class="text-sm text-slate-700">Case study showed substantial increase in YOLO model mAP after HE application. Enhanced contrast helps models better distinguish between dark background and objects of interest, even when partially obscured by rain.</p>
+
+                  <div class="mt-4 p-3 bg-green-100 rounded">
+                    <h6 class="font-medium text-green-800 text-sm">Additional Benefits</h6>
+                    <ul class="text-xs text-slate-700 mt-2 space-y-1">
+                      <li>• Computational efficiency for real-time processing</li>
+                      <li>• Rain artifacts secondary to visibility improvement</li>
+                      <li>• Robust performance across various rain intensities</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-red-900">
+                  <i class="fas fa-thumbs-down mr-2"></i>Retinex Detrimental Effects
+                </h4>
+                <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                  <h5 class="font-semibold mb-3 text-red-800">Inherent Sensitivity to Noise</h5>
+                  <p class="text-sm text-slate-700 mb-4">RX's process of estimating and correcting illumination component can inadvertently amplify existing noise in image. In dark and rainy scenes, noise sources include sensor noise from low light and visual artifacts from raindrops and streaks.</p>
+
+                  <h5 class="font-semibold mb-3 text-red-800">Performance Degradation</h5>
+                  <p class="text-sm text-slate-700">Case study confirmed detrimental effect, showing decreased performance for ResNet and YOLO models when RX was applied to dark and rainy images. Noise enhancement created grainy, distorted images that were more difficult for neural networks to interpret.</p>
+
+                  <div class="mt-4 p-3 bg-red-100 rounded">
+                    <h6 class="font-medium text-red-800 text-sm">Key Finding</h6>
+                    <p class="text-xs text-slate-700 mt-2">
+                      Method effective in one scenario (fog) can be harmful in another (dark and rainy), underscoring importance of condition-aware enhancement selection.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Histogram Equalization Illustration -->
+      <section id="histogram-illustration" class="py-16 px-8 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-4xl font-bold serif mb-12 text-center">3. Illustration of Histogram Equalization</h2>
+
+          <div class="highlight-box mb-12">
+            <h3 class="text-xl font-semibold mb-4">Step-by-Step Enhancement Process</h3>
+            <p class="text-lg leading-relaxed">
+              This section provides concrete illustration of how Histogram Equalization enhances a dark image through transformation of pixel values from narrow, low-intensity range to broader range spanning full spectrum of available intensities.
+            </p>
+          </div>
+
+          <div id="sample-matrix" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">3.1 Sample Dark Image Matrix</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.1.1 Original Pixel Values</h4>
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                  <p class="text-sm text-slate-700 mb-4">
+                    Original 5×5 image matrix with pixel values characteristic of dark, low-contrast image.
+                    Values confined to narrow band of low intensities (20-40).
+                  </p>
+
+                  <div class="matrix-container">
+                    <div class="matrix-cell original">20</div>
+                    <div class="matrix-cell original">25</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">25</div>
+                    <div class="matrix-cell original">25</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">40</div>
+                    <div class="matrix-cell original">40</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">40</div>
+                    <div class="matrix-cell original">40</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">25</div>
+                    <div class="matrix-cell original">30</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">35</div>
+                    <div class="matrix-cell original">30</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.1.2 Characteristics of the Dark Image</h4>
+                <div class="space-y-4">
+                  <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                    <h5 class="font-semibold mb-2 text-yellow-800">Low Intensity Values</h5>
+                    <p class="text-sm text-slate-700">All pixel values between 20-40, far from utilizing full dynamic range of 8-bit image (0-255), resulting in overall dark appearance.</p>
+                  </div>
+                  <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                    <h5 class="font-semibold mb-2 text-red-800">Narrow Range & Low Contrast</h5>
+                    <p class="text-sm text-slate-700">Limited intensity range (only 21 distinct levels) and small difference between brightest and darkest pixels (20) create very little visual separation between image elements.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="he-application" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">3.2 Application of Histogram Equalization</h3>
+
+            <div class="space-y-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.2.1 Calculation of the Histogram</h4>
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                  <p class="text-sm text-slate-700 mb-4">Histogram shows frequency distribution of pixel intensity values. For 5×5 matrix (25 pixels total):</p>
+
+                  <div class="grid grid-cols-5 gap-4">
+                    <div class="text-center">
+                      <div class="w-12 h-12 bg-slate-200 rounded flex items-center justify-center font-bold text-slate-700">20</div>
+                      <div class="text-sm font-medium text-slate-600 mt-2">2 pixels</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="w-12 h-12 bg-slate-300 rounded flex items-center justify-center font-bold text-slate-700">25</div>
+                      <div class="text-sm font-medium text-slate-600 mt-2">6 pixels</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="w-12 h-12 bg-slate-400 rounded flex items-center justify-center font-bold text-white">30</div>
+                      <div class="text-sm font-medium text-slate-600 mt-2">8 pixels</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="w-12 h-12 bg-slate-500 rounded flex items-center justify-center font-bold text-white">35</div>
+                      <div class="text-sm font-medium text-slate-600 mt-2">6 pixels</div>
+                    </div>
+                    <div class="text-center">
+                      <div class="w-12 h-12 bg-slate-600 rounded flex items-center justify-center font-bold text-white">40</div>
+                      <div class="text-sm font-medium text-slate-600 mt-2">3 pixels</div>
+                    </div>
+                  </div>
+
+                  <p class="text-xs text-slate-600 mt-4">
+                    <strong>Total:</strong> 25 pixels | <strong>Range:</strong> 20-40 | <strong>Different levels:</strong> 5
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.2.2 Calculation of the Cumulative Distribution Function (CDF)</h4>
+                <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg">
+                  <p class="text-sm text-slate-700 mb-4">
+                    CDF represents cumulative sum of histogram values up to each intensity level, showing proportion of pixels with intensity less than or equal to given level.
+                  </p>
+
+                  <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-4 rounded-lg">
+                      <h5 class="font-semibold mb-3 text-indigo-800">CDF Calculation Process</h5>
+                      <div class="space-y-2 text-sm text-slate-700">
+                        <div class="flex justify-between">
+                          <span>CDF(20) =</span>
+                          <span>2</span>
+                        </div>
+                        <div class="flex justify-between">
+                          <span>CDF(25) = CDF(20) + 6 =</span>
+                          <span>8</span>
+                        </div>
+                        <div class="flex justify-between">
+                          <span>CDF(30) = CDF(25) + 8 =</span>
+                          <span>16</span>
+                        </div>
+                        <div class="flex justify-between">
+                          <span>CDF(35) = CDF(30) + 6 =</span>
+                          <span>22</span>
+                        </div>
+                        <div class="flex justify-between">
+                          <span>CDF(40) = CDF(35) + 3 =</span>
+                          <span>25</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                      <h5 class="font-semibold mb-3 text-indigo-800">CDF Properties</h5>
+                      <ul class="text-sm text-slate-700 space-y-1">
+                        <li>• Monotonically increasing function</li>
+                        <li>• Ranges from 0 to total pixels (25)</li>
+                        <li>• Used as mapping function for equalization</li>
+                        <li>• Normalized to 0-255 range for final mapping</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.2.3 Mapping of Pixel Values</h4>
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                  <p class="text-sm text-slate-700 mb-4">
+                    Final step uses CDF to map original pixel values to new enhanced values spanning full 0-255 range.
+                    Mapping formula creates lookup table for transformation.
+                  </p>
+
+                  <div class="bg-slate-100 p-4 rounded-lg mb-4">
+                    <h5 class="font-semibold mb-2 text-slate-800">Mapping Formula</h5>
+                    <div class="font-mono text-sm bg-slate-800 text-green-400 p-3 rounded">
+                      New Value = (CDF(original) - CDF_min) / (Total_Pixels - CDF_min) × 255
+                    </div>
+                    <p class="text-xs text-slate-600 mt-2">Where CDF_min = 2 (minimum non-zero CDF value)</p>
+                  </div>
+
+                  <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                      <h6 class="font-medium text-slate-800 mb-2">Original → New Mapping</h6>
+                      <div class="space-y-1 text-sm font-mono text-slate-700">
+                        <div>20 → 0</div>
+                        <div>25 → 67</div>
+                        <div>30 → 155</div>
+                        <div>35 → 222</div>
+                        <div>40 → 255</div>
+                      </div>
+                    </div>
+                    <div>
+                      <h6 class="font-medium text-slate-800 mb-2">Range Expansion</h6>
+                      <div class="space-y-1 text-sm text-slate-700">
+                        <div><strong>Original range:</strong> 20 (40-20)</div>
+                        <div><strong>New range:</strong> 255 (255-0)</div>
+                        <div><strong>Expansion factor:</strong> 12.75×</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="resulting-matrix" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">3.3 Resulting Enhanced Image Matrix</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.3.1 New Pixel Values</h4>
+                <div class="bg-white p-6 rounded-lg border border-slate-200">
+                  <p class="text-sm text-slate-700 mb-4">
+                    After applying Histogram Equalization mapping function to original 5×5 matrix,
+                    resulting enhanced matrix shows dramatic improvement in contrast and balanced intensity distribution.
+                  </p>
+
+                  <div class="matrix-container">
+                    <div class="matrix-cell enhanced">0</div>
+                    <div class="matrix-cell enhanced">67</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">67</div>
+                    <div class="matrix-cell enhanced">67</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">255</div>
+                    <div class="matrix-cell enhanced">255</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">255</div>
+                    <div class="matrix-cell enhanced">255</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">67</div>
+                    <div class="matrix-cell enhanced">155</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">222</div>
+                    <div class="matrix-cell enhanced">155</div>
+                  </div>
+
+                  <div class="mt-4 text-sm text-slate-600">
+                    <strong>Key observations:</strong>
+                    <ul class="mt-2 space-y-1 text-xs">
+                      <li>• Values now span full 0-255 range</li>
+                      <li>• Darkest pixels (20) mapped to pure black (0)</li>
+                      <li>• Brightest pixels (40) mapped to pure white (255)</li>
+                      <li>• Much greater separation between intensity levels</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <h4 class="text-xl font-semibold mb-4 text-slate-900">3.3.2 Analysis of Contrast Improvement</h4>
+                <div class="space-y-4">
+                  <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                    <h5 class="font-semibold mb-2 text-blue-800">Expanded Dynamic Range</h5>
+                    <p class="text-sm text-slate-700 mb-2">Original range of only 20 (40-20) expanded to full 255 (255-0), providing 12.75× greater visual depth and detail.</p>
+                    <div class="text-xs text-blue-800 bg-blue-100 p-2 rounded">
+                      <strong>Impact:</strong> Full utilization of available intensity levels creates much greater visual depth
+                    </div>
+                  </div>
+
+                  <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                    <h5 class="font-semibold mb-2 text-green-800">Increased Intensity Separation</h5>
+                    <p class="text-sm text-slate-700 mb-2">Difference between adjacent features dramatically increased. For example, original difference of 5 (30-25) now 88 (155-67).</p>
+                    <div class="text-xs text-green-800 bg-green-100 p-2 rounded">
+                      <strong>Result:</strong> Boundaries and textures become much more pronounced and distinguishable
+                    </div>
+                  </div>
+
+                  <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                    <h5 class="font-semibold mb-2 text-purple-800">Neural Network Benefits</h5>
+                    <p class="text-sm text-slate-700">Improved contrast makes it significantly easier for neural networks to identify and classify objects, as features defining those objects are more distinct and less likely to be lost in low-contrast noise.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Python Code Implementations -->
+      <section id="python-implementations" class="py-16 px-8 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <h2 class="text-4xl font-bold serif mb-12 text-center">4. Python Code Implementations</h2>
+
+          <div class="highlight-box mb-12">
+            <h3 class="text-xl font-semibold mb-4">Interactive Code Examples</h3>
+            <p class="text-lg leading-relaxed">
+              This section provides practical Python implementations for the image enhancement algorithms discussed in this report.
+              The code leverages popular open-source libraries including NumPy, OpenCV, and scikit-image, with clear explanations
+              and comments to facilitate understanding and adaptation.
+            </p>
+          </div>
+
+          <div id="he-code" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">4.1 Histogram Equalization</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.1.1 Using scikit-image</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                The
+                <code class="bg-slate-100 px-2 py-1 rounded">scikit-image</code> library provides a straightforward
+                implementation through the
+                <code class="bg-slate-100 px-2 py-1 rounded">exposure.equalize_hist</code> function.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import matplotlib.pyplot as plt
+import numpy as np
+from skimage import data, img_as_float
+from skimage import exposure
+
+# Load a sample low-contrast image (e.g., the 'moon' image from skimage)
+img = data.moon()
+
+# Perform Histogram Equalization
+img_eq = exposure.equalize_hist(img)
+
+# --- Visualization ---
+# Create a figure with subplots for the image, histogram, and CDF
+fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+
+# Plot the original image and its histogram/CDF
+ax_img, ax_hist, ax_cdf = exposure.plot_img_and_hist(img, axes[:, 0])
+ax_img.set_title('Original Low-Contrast Image')
+ax_hist.set_ylabel('Number of pixels')
+
+# Plot the equalized image and its histogram/CDF
+ax_img_eq, ax_hist_eq, ax_cdf_eq = exposure.plot_img_and_hist(img_eq, axes[:, 1])
+ax_img_eq.set_title('Histogram Equalized Image')
+
+# Adjust layout and display
+fig.tight_layout()
+plt.show()</code></pre>
+              </div>
+
+              <div class="bg-blue-50 p-4 rounded-lg mt-4 border border-blue-200">
+                <h5 class="font-semibold text-blue-900 mb-2">Color Image Consideration</h5>
+                <p class="text-sm text-slate-700">
+                  For color images, apply HE only to luminance channel to avoid color balance issues:
+                </p>
+                <div class="code-block mt-2">
+                  <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+# Load a color image
+img = cv2.imread('path/to/your/color_image.jpg')
+
+# Convert the image from BGR to HSV color space
+img_hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+
+# Split the HSV image into its channels
+h, s, v = cv2.split(img_hsv)
+
+# Apply Histogram Equalization to the V (value/brightness) channel
+v_eq = cv2.equalizeHist(v)
+
+# Merge the channels back together
+img_hsv_eq = cv2.merge([h, s, v_eq])
+
+# Convert the image back to BGR color space for display
+img_eq = cv2.cvtColor(img_hsv_eq, cv2.COLOR_HSV2BGR)</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.1.2 Using OpenCV</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                OpenCV provides highly optimized
+                <code class="bg-slate-100 px-2 py-1 rounded">cv2.equalizeHist</code> function suitable for real-time applications.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+# Load an image in grayscale mode
+img = cv2.imread('path/to/your/image.jpg', cv2.IMREAD_GRAYSCALE)
+
+# Check if image is loaded successfully
+if img is None:
+    print("Error: Could not load image.")
+else:
+    # Apply Histogram Equalization
+    equalized_img = cv2.equalizeHist(img)
+
+    # Display the original and equalized images
+    plt.subplot(1, 2, 1)
+    plt.imshow(img, cmap='gray')
+    plt.title('Original Grayscale Image')
+    plt.axis('off')
+
+    plt.subplot(1, 2, 2)
+    plt.imshow(equalized_img, cmap='gray')
+    plt.title('Histogram Equalized Image')
+    plt.axis('off')
+
+    plt.tight_layout()
+    plt.show()</code></pre>
+              </div>
+
+              <div class="bg-green-50 p-4 rounded-lg mt-4 border border-green-200">
+                <h5 class="font-semibold text-green-900 mb-2">Color Image Implementation</h5>
+                <p class="text-sm text-slate-700">
+                  Using YCrCb color space for better luminance handling:
+                </p>
+                <div class="code-block mt-2">
+                  <pre><code>import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load a color image
+img = cv2.imread('path/to/your/color_image.jpg')
+
+# Convert the image from BGR to YCrCb color space
+img_ycrcb = cv2.cvtColor(img, cv2.COLOR_BGR2YCrCb)
+
+# Split the image into its channels
+y, cr, cb = cv2.split(img_ycrcb)
+
+# Apply Histogram Equalization to the Y (luminance) channel
+y_eq = cv2.equalizeHist(y)
+
+# Merge the channels back together
+img_ycrcb_eq = cv2.merge([y_eq, cr, cb])
+
+# Convert the image back to BGR color space
+img_eq = cv2.cvtColor(img_ycrcb_eq, cv2.COLOR_YCrCb2BGR)</code></pre>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="retinex-code" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">4.2 Retinex Algorithm</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.2.1 Single-Scale Retinex (SSR) Implementation</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                Single-Scale Retinex uses single Gaussian filter to estimate illumination component.
+                The scale (sigma value) determines enhancement characteristics.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import numpy as np
+
+def single_scale_retinex(img, sigma):
+    """
+    Apply Single-Scale Retinex to an image.
+    
+    Args:
+        img (numpy.ndarray): The input image in BGR format.
+        sigma (float): The standard deviation for the Gaussian filter.
+        
+    Returns:
+        numpy.ndarray: The SSR-enhanced image.
+    """
+    # Convert the image to float32 for calculations
+    img_float = img.astype(np.float32) + 1.0  # Add 1 to avoid log(0)
+    
+    # Calculate the logarithm of the image
+    log_img = np.log(img_float)
+    
+    # Create a Gaussian filter with the given sigma
+    # The filter size is typically set to 6*sigma + 1
+    filter_size = int(6 * sigma + 1)
+    if filter_size % 2 == 0:
+        filter_size += 1  # Ensure the filter size is odd
+    
+    # Apply the Gaussian filter to the image to estimate illumination
+    illumination = cv2.GaussianBlur(img_float, (filter_size, filter_size), sigma)
+    log_illumination = np.log(illumination)
+    
+    # Calculate the reflectance component
+    reflectance = log_img - log_illumination
+    
+    # Normalize the reflectance to the 0-255 range
+    reflectance = cv2.normalize(reflectance, None, 0, 255, cv2.NORM_MINMAX, dtype=cv2.CV_8U)
+    
+    return reflectance
+
+# Example usage:
+# Load a color image
+img = cv2.imread('path/to/your/color_image.jpg')
+
+# Apply Single-Scale Retinex with a sigma of 150
+ssr_img = single_scale_retinex(img, sigma=150)
+
+# Display the original and enhanced images
+cv2.imshow('Original Image', img)
+cv2.imshow('Single-Scale Retinex', ssr_img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()</code></pre>
+              </div>
+
+              <div class="bg-blue-50 p-4 rounded-lg mt-4 border border-blue-200">
+                <h5 class="font-semibold text-blue-900 mb-2">Sigma Parameter Impact</h5>
+                <ul class="text-sm text-slate-700 space-y-1">
+                  <li><strong>Small sigma (e.g., 15):</strong> Enhances fine details, good for local contrast</li>
+                  <li><strong>Medium sigma (e.g., 80):</strong> Balanced enhancement of details and broader features</li>
+                  <li><strong>Large sigma (e.g., 250):</strong> Corrects for broader illumination variations</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.2.2 Multi-Scale Retinex (MSR) Implementation</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                Multi-Scale Retinex improves upon SSR by combining results from multiple Gaussian filters at different scales,
+                providing more balanced and natural-looking enhancement.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import numpy as np
+
+def multi_scale_retinex(img, sigma_list, weights=None):
+    """
+    Apply Multi-Scale Retinex to an image.
+    
+    Args:
+        img (numpy.ndarray): The input image in BGR format.
+        sigma_list (list): A list of sigma values for the Gaussian filters.
+        weights (list, optional): A list of weights for averaging the SSR outputs.
+                               If None, equal weights are used.
+                               
+    Returns:
+        numpy.ndarray: The MSR-enhanced image.
+    """
+    if weights is None:
+        weights = [1.0 / len(sigma_list)] * len(sigma_list)
+    
+    if len(sigma_list) != len(weights):
+        raise ValueError("The length of sigma_list and weights must be the same.")
+    
+    # Initialize the output image
+    msr_output = np.zeros_like(img, dtype=np.float32)
+    
+    # Calculate the weighted sum of SSR outputs
+    for sigma, weight in zip(sigma_list, weights):
+        ssr_img = single_scale_retinex(img, sigma)
+        msr_output += weight * ssr_img.astype(np.float32)
+    
+    # Normalize the final MSR output
+    msr_output = cv2.normalize(msr_output, None, 0, 255, cv2.NORM_MINMAX, dtype=cv2.CV_8U)
+    
+    return msr_output
+
+# Example usage:
+# Load a color image
+img = cv2.imread('path/to/your/color_image.jpg')
+
+# Define a list of sigma values for MSR
+sigma_list = [15, 80, 250]
+
+# Apply Multi-Scale Retinex
+msr_img = multi_scale_retinex(img, sigma_list)
+
+# Display the original and enhanced images
+cv2.imshow('Original Image', img)
+cv2.imshow('Multi-Scale Retinex', msr_img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()</code></pre>
+              </div>
+
+              <div class="bg-green-50 p-4 rounded-lg mt-4 border border-green-200">
+                <h5 class="font-semibold text-green-900 mb-2">Recommended Sigma Combinations</h5>
+                <div class="grid md:grid-cols-3 gap-4 text-sm">
+                  <div>
+                    <strong class="text-slate-800">Fine detail preservation:</strong>
+                    <br>
+                    <code class="text-xs">[15, 30, 60]</code>
+                  </div>
+                  <div>
+                    <strong class="text-slate-800">Balanced enhancement:</strong>
+                    <br>
+                    <code class="text-xs">[15, 80, 250]</code>
+                  </div>
+                  <div>
+                    <strong class="text-slate-800">Coarse illumination correction:</strong>
+                    <br>
+                    <code class="text-xs">[100, 200, 300]</code>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="combined-pipeline" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">4.3 Combined Enhancement Pipeline</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.3.1 Condition Detection Logic</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                Simple condition detection based on image statistics to determine appropriate enhancement method.
+                In production systems, this could be replaced with more sophisticated machine learning classifier.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import numpy as np
+
+def detect_condition(img):
+    """
+    A simple function to detect the type of adverse condition in an image.
+    
+    Args:
+        img (numpy.ndarray): The input grayscale image.
+        
+    Returns:
+        str: A string indicating the detected condition ('dark', 'foggy', 'overexposed', or 'normal').
+    """
+    # Calculate image statistics
+    mean_intensity = np.mean(img)
+    std_dev = np.std(img)
+    min_intensity = np.min(img)
+    max_intensity = np.max(img)
+    
+    # Define thresholds (these are arbitrary and should be tuned)
+    DARK_THRESHOLD = 80
+    BRIGHT_THRESHOLD = 200
+    LOW_CONTRAST_THRESHOLD = 30
+    
+    # Detect dark condition
+    if mean_intensity < DARK_THRESHOLD:
+        return 'dark'
+    
+    # Detect overexposed condition
+    if mean_intensity > BRIGHT_THRESHOLD and min_intensity > 100:
+        return 'overexposed'
+    
+    # Detect foggy condition (low contrast and high mean)
+    if std_dev < LOW_CONTRAST_THRESHOLD and mean_intensity > 100:
+        return 'foggy'
+    
+    # If none of the above, assume normal
+    return 'normal'
+
+# Example usage:
+# img = cv2.imread('path/to/your/image.jpg', cv2.IMREAD_GRAYSCALE)
+# condition = detect_condition(img)
+# print(f"Detected condition: {condition}")</code></pre>
+              </div>
+
+              <div class="bg-yellow-50 p-4 rounded-lg mt-4 border border-yellow-200">
+                <h5 class="font-semibold text-yellow-900 mb-2">Threshold Tuning Guidelines</h5>
+                <ul class="text-sm text-slate-700 space-y-1">
+                  <li><strong>DARK_THRESHOLD (80):</strong> Below this mean intensity, images appear too dark for reliable detection</li>
+                  <li><strong>BRIGHT_THRESHOLD (200):</strong> Above this mean with high minimum values suggests overexposure</li>
+                  <li><strong>LOW_CONTRAST_THRESHOLD (30):</strong> Below this standard deviation indicates fog or haze</li>
+                </ul>
+                <p class="text-xs text-yellow-800 mt-2">
+                  <strong>Note:</strong> Thresholds should be adjusted based on specific camera characteristics and application requirements.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.3.2 Frequency Domain Fusion (DCT-based)</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                Frequency domain fusion combines enhanced images by merging their frequency components using Discrete Cosine Transform (DCT).
+                This allows selective combination of illumination and detail information from different enhancement methods.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import numpy as np
+
+def dct_fusion(img1, img2, low_freq_ratio=0.5):
+    """
+    Fuse two images in the DCT domain.
+    
+    Args:
+        img1 (numpy.ndarray): The first input image (grayscale).
+        img2 (numpy.ndarray): The second input image (grayscale).
+        low_freq_ratio (float): The ratio of low-frequency coefficients to take from img1.
+        
+    Returns:
+        numpy.ndarray: The fused image.
+    """
+    # Ensure images are float32 for DCT
+    img1_float = img1.astype(np.float32)
+    img2_float = img2.astype(np.float32)
+    
+    # Apply 2D DCT to both images
+    dct1 = cv2.dct(img1_float)
+    dct2 = cv2.dct(img2_float)
+    
+    # Create a mask for selecting frequency components
+    rows, cols = img1.shape
+    mask = np.zeros((rows, cols), dtype=np.float32)
+    crow, ccol = rows // 2, cols // 2
+    
+    # Define the size of the low-frequency block
+    low_freq_size = int(min(rows, cols) * low_freq_ratio / 2)
+    mask[crow - low_freq_size:crow + low_freq_size, ccol - low_freq_size:ccol + low_freq_size] = 1
+    
+    # Fuse the DCT coefficients
+    fused_dct = dct1 * mask + dct2 * (1 - mask)
+    
+    # Apply inverse 2D DCT to get the fused image
+    fused_img = cv2.idct(fused_dct)
+    
+    # Normalize and convert back to uint8
+    fused_img = cv2.normalize(fused_img, None, 0, 255, cv2.NORM_MINMAX, dtype=cv2.CV_8U)
+    
+    return fused_img
+
+# Example usage:
+# img_dark = cv2.imread('dark_image.jpg', cv2.IMREAD_GRAYSCALE)
+# img_foggy = cv2.imread('foggy_image.jpg', cv2.IMREAD_GRAYSCALE)
+
+# Enhance the images
+# img_he = cv2.equalizeHist(img_dark)
+# img_rx = single_scale_retinex(img_foggy, sigma=150) # Assuming SSR is defined
+
+# Fuse the enhanced images
+# fused_img = dct_fusion(img_rx, img_he, low_freq_ratio=0.6)
+
+# cv2.imshow('Fused Image', fused_img)
+# cv2.waitKey(0)
+# cv2.destroyAllWindows()</code></pre>
+              </div>
+
+              <div class="bg-blue-50 p-4 rounded-lg mt-4 border border-blue-200">
+                <h5 class="font-semibold text-blue-900 mb-2">Fusion Strategy Guidelines</h5>
+                <div class="grid md:grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <strong class="text-slate-800">img1 (low_freq_ratio → mask):</strong>
+                    <br>
+                    • Use HE-enhanced for illumination
+                    <br>
+                    • Use Retinex-enhanced for detail preservation
+                  </div>
+                  <div>
+                    <strong class="text-slate-800">low_freq_ratio parameter:</strong>
+                    <br>
+                    • 0.5: Equal contribution
+                    <br>
+                    • 0.6-0.7: Favor illumination from img1
+                    <br>
+                    • 0.3-0.4: Favor details from img2
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="denoising-code" class="algorithm-card">
+            <h3 class="text-2xl font-bold serif mb-6">4.4 Denoising and Post-Processing</h3>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.4.1 Median Filter for Rain Streaks</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                Median filter is non-linear filter highly effective at removing salt-and-pepper noise and isolated noise spikes
+                such as those caused by rain streaks.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+# Load an image (e.g., one with rain streaks)
+img = cv2.imread('path/to/your/rainy_image.jpg')
+
+# Apply a Median Filter with a kernel size of 5x5
+# The kernel size must be an odd positive integer
+denoised_img = cv2.medianBlur(img, 5)
+
+# Display the original and denoised images
+plt.subplot(1, 2, 1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title('Original Image with Rain Streaks')
+plt.axis('off')
+
+plt.subplot(1, 2, 2)
+plt.imshow(cv2.cvtColor(denoised_img, cv2.COLOR_BGR2RGB))
+plt.title('After Median Filter')
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()</code></pre>
+              </div>
+
+              <div class="bg-green-50 p-4 rounded-lg mt-4 border border-green-200">
+                <h5 class="font-semibold text-green-900 mb-2">Kernel Size Selection</h5>
+                <ul class="text-sm text-slate-700 space-y-1">
+                  <li><strong>3×3:</strong> Light noise removal, preserves fine details</li>
+                  <li><strong>5×5:</strong> Moderate noise removal, good for rain streaks</li>
+                  <li><strong>7×7:</strong> Heavy noise removal, may blur fine details</li>
+                </ul>
+                <p class="text-xs text-green-800 mt-2">
+                  <strong>Rule:</strong> Kernel size should match the size of noise artifacts to be removed.
+                </p>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h4 class="text-xl font-semibold mb-4 text-slate-900">4.4.2 Bilateral Filter for Noise Reduction</h4>
+              <p class="text-sm text-slate-700 mb-4">
+                Bilateral filter is edge-preserving smoothing filter excellent at reducing noise while keeping object edges sharp.
+                It considers both spatial distance and intensity difference between pixels.
+              </p>
+
+              <div class="code-block">
+                <pre><code>import cv2
+import matplotlib.pyplot as plt
+
+# Load an image
+img = cv2.imread('path/to/your/noisy_image.jpg')
+
+# Apply a Bilateral Filter
+# Parameters: diameter of the pixel neighborhood, sigma for color space, sigma for coordinate space
+denoised_img = cv2.bilateralFilter(img, d=9, sigmaColor=75, sigmaSpace=75)
+
+# Display the original and denoised images
+plt.subplot(1, 2, 1)
+plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.title('Original Noisy Image')
+plt.axis('off')
+
+plt.subplot(1, 2, 2)
+plt.imshow(cv2.cvtColor(denoised_img, cv2.COLOR_BGR2RGB))
+plt.title('After Bilateral Filter')
+plt.axis('off')
+
+plt.tight_layout()
+plt.show()</code></pre>
+              </div>
+
+              <div class="bg-blue-50 p-4 rounded-lg mt-4 border border-blue-200">
+                <h5 class="font-semibold text-blue-900 mb-2">Parameter Guidelines</h5>
+                <div class="space-y-2 text-sm text-slate-700">
+                  <div>
+                    <strong>d (diameter):</strong> Typically 5-9, larger values more expensive computationally
+                  </div>
+                  <div>
+                    <strong>sigmaColor:</strong> Controls color/intensity similarity (10-150)
+                  </div>
+                  <div>
+                    <strong>sigmaSpace:</strong> Controls spatial distance weighting (10-150)
+                  </div>
+                </div>
+                <p class="text-xs text-blue-800 mt-2">
+                  <strong>Tip:</strong> Start with sigmaColor = sigmaSpace = 75, then adjust based on results.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="bg-slate-900 text-white py-12 px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h3 class="text-2xl font-bold serif mb-6">Image Enhancement for Autonomous Vehicle Perception</h3>
+          <p class="text-slate-300 mb-8">
+            A comprehensive approach to robust perception in adverse weather conditions through hybrid, condition-aware image enhancement.
+          </p>
+          <div class="flex justify-center space-x-8 text-sm text-slate-400">
+            <span><i class="fas fa-car mr-2"></i>Autonomous Vehicles</span>
+            <span><i class="fas fa-eye mr-2"></i>Computer Vision</span>
+            <span><i class="fas fa-cloud-rain mr-2"></i>Adverse Weather</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+        // Table of Contents Active Link Tracking
+        document.addEventListener('DOMContentLoaded', function() {
+            const tocLinks = document.querySelectorAll('.toc-link');
+            const sections = document.querySelectorAll('section[id], div[id]');
+            
+            function updateActiveLink() {
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const rect = section.getBoundingClientRect();
+                    if (rect.top <= 100 && rect.bottom >= 100) {
+                        currentSection = section.id;
+                    }
+                });
+                
+                tocLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + currentSection) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+            
+            // Update on scroll
+            window.addEventListener('scroll', updateActiveLink);
+            
+            // Update on load
+            updateActiveLink();
+            
+            // Smooth scrolling for anchor links
+            tocLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+  </body>
+
+</html>
